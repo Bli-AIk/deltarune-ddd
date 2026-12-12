@@ -117,7 +117,10 @@ function Expand-TMZip {
     )
 
     New-Item -ItemType Directory -Force -Path $Destination | Out-Null
-    Expand-Archive -LiteralPath $Archive -DestinationPath $Destination -Force
+    # All callers prepare a fresh staging directory. Windows PowerShell 5.1
+    # lacks the overwrite overload used by newer Archive modules.
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [System.IO.Compression.ZipFile]::ExtractToDirectory($Archive, $Destination)
 }
 
 function Get-TMSharedToolsDir {
