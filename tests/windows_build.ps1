@@ -31,6 +31,23 @@ foreach ($script in $scripts) {
 }
 
 . (Join-Path $Root 'tools/windows_common.ps1')
+$zipRoot = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+try {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $inputDir = Join-Path $zipRoot 'source files'
+    $zip = Join-Path $zipRoot 'engine.zip'
+    $outputDir = Join-Path $zipRoot 'stage'
+    New-Item -ItemType Directory -Path $inputDir, $outputDir -Force | Out-Null
+    [System.IO.File]::WriteAllText((Join-Path $inputDir 'VERSION'), '0.11.0-dev')
+    [System.IO.Compression.ZipFile]::CreateFromDirectory($inputDir, $zip)
+    Expand-TMZip $zip $outputDir
+    if ([System.IO.File]::ReadAllText((Join-Path $outputDir 'VERSION')) -ne '0.11.0-dev') {
+        throw 'Engine archive did not extract correctly.'
+    }
+} finally {
+    Remove-Item -LiteralPath $zipRoot -Recurse -Force -ErrorAction SilentlyContinue
+}
+
 $hashFixture = [System.IO.Path]::GetTempFileName()
 try {
     [System.IO.File]::WriteAllText($hashFixture, 'abc', [System.Text.Encoding]::ASCII)
