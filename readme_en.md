@@ -34,6 +34,7 @@ A Reimagining of <a href="https://deltarune.com">deltarune</a>.
 
 | Kristal                                                                                                                       | deltarune-ddd |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| [v0.11.0-dev](https://github.com/KristalTeam/Kristal/commit/eeb62345937bb572561174d973d8e51f6327c869) (`eeb6234`, 2026-12-07) |               |
 | [v0.11.0-dev](https://github.com/KristalTeam/Kristal/commit/eaf9e0ef4472f2a8090a76fc8b6194230c3e30f7) (`eaf9e0e`, 2026-10-18) |               |
 
 <details>
